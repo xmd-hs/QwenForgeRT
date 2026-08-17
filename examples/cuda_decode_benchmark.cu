@@ -1,0 +1,5 @@
+#include "aicraft/cuda_ops.h"
+#include <cuda_runtime.h>
+#include <iostream>
+#include <vector>
+int main(){const int H=32,S=512,D=128;size_t qn=H*D,cn=S*H*D;std::vector<float>q(qn,.01f),c(cn,.02f),o(qn);float*dq,*dk,*dv,*do_;cudaMalloc(&dq,qn*4);cudaMalloc(&dk,cn*4);cudaMalloc(&dv,cn*4);cudaMalloc(&do_,qn*4);cudaMemcpy(dq,q.data(),qn*4,cudaMemcpyHostToDevice);cudaMemcpy(dk,c.data(),cn*4,cudaMemcpyHostToDevice);cudaMemcpy(dv,c.data(),cn*4,cudaMemcpyHostToDevice);for(int i=0;i<10;++i)aicraft_launch_attention_decode(dq,dk,dv,do_,H,S,D,nullptr);cudaDeviceSynchronize();cudaEvent_t a,b;cudaEventCreate(&a);cudaEventCreate(&b);int it=50;cudaEventRecord(a);for(int i=0;i<it;++i)aicraft_launch_attention_decode(dq,dk,dv,do_,H,S,D,nullptr);cudaEventRecord(b);cudaEventSynchronize(b);float ms=0;cudaEventElapsedTime(&ms,a,b);std::cout<<"decode_attention_ms="<<ms/it<<" heads="<<H<<" seq="<<S<<" head_dim="<<D<<"\n";cudaEventDestroy(a);cudaEventDestroy(b);cudaFree(dq);cudaFree(dk);cudaFree(dv);cudaFree(do_);return 0;}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aicraft"
+version = "0.1.0"
+description = "Portable AI operator and graph optimization runtime"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "numpy>=1.24"]
+
+[project.scripts]
+aicraft = "aicraft.cli:main"
+aicraft-serve = "aicraft.service:main"
+
+[tool.setuptools.packages.find]
+where = ["python"]

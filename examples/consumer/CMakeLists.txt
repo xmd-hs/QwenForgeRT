@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(aicraft_consumer LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(AICraft CONFIG REQUIRED)
+add_executable(consumer main.cc)
+target_include_directories(consumer PRIVATE ${AICRAFT_INCLUDE_DIR})
+target_link_libraries(consumer PRIVATE ${AICRAFT_RUNTIME_LIBRARY})

@@ -1,0 +1,7 @@
+if (CMAKE_CUDA_COMPILER)
+  enable_language(CUDA)
+  add_library(aicraft_cuda_ops STATIC rmsnorm.cu gemm.cu linear.cu softmax.cu argmax.cu topk.cu sampling_fp16.cu attention.cu kv_cache.cu paged_kv_cache_fp16.cu attention_decode.cu attention_gqa_decode.cu attention_gqa_decode_fp16.cu attention_gqa_decode_fp16_paged.cu attention_gqa_prefill.cu attention_gqa_prefill_fp16.cu embedding.cu rope.cu elementwise.cu cuda_tensor.cu cuda_half_tensor.cu qwen_kv_cache.cu qwen_kv_cache_fp16.cu qwen_block.cu qwen_block_fp16.cu qwen_device_weights.cu qwen_device_weights_fp16.cu qwen_tensor_parallel_weights_fp16.cc qwen_tensor_parallel_block_fp16.cu cuda_backend.cc nccl_tensor_parallel.cc)
+  target_include_directories(aicraft_cuda_ops PUBLIC ${PROJECT_SOURCE_DIR}/include)
+  set_target_properties(aicraft_cuda_ops PROPERTIES CUDA_STANDARD 17 CUDA_ARCHITECTURES 89)
+  install(TARGETS aicraft_cuda_ops ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+endif()

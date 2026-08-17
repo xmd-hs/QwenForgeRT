@@ -1,0 +1,75 @@
+{
+  "avg_ms": {
+    "p50": 24.3248,
+    "p95": 24.8138,
+    "p99": 24.8138,
+    "mean": 24.466566666666665
+  },
+  "p50_ms": {
+    "p50": 24.7093,
+    "p95": 25.2324,
+    "p99": 25.2324,
+    "mean": 24.686999999999998
+  },
+  "p95_ms": {
+    "p50": 25.3635,
+    "p95": 25.5065,
+    "p99": 25.5065,
+    "mean": 25.374633333333332
+  },
+  "p99_ms": {
+    "p50": 25.3635,
+    "p95": 25.5065,
+    "p99": 25.5065,
+    "mean": 25.374633333333332
+  },
+  "tokens_per_s": {
+    "p50": 164.441,
+    "p95": 164.873,
+    "p99": 164.873,
+    "mean": 163.505
+  },
+  "gpu_used_mib": {
+    "p50": 1908.5,
+    "p95": 1908.5,
+    "p99": 1908.5,
+    "mean": 1908.5
+  },
+  "transient_mib": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "mean": 0.0
+  },
+  "last": {
+    "batch": 4.0,
+    "iterations": 10.0,
+    "avg_ms": 24.2611,
+    "p50_ms": 24.7093,
+    "p95_ms": 25.2539,
+    "p99_ms": 25.2539,
+    "tokens_per_s": 164.873,
+    "gpu_used_mib": 1908.5,
+    "transient_mib": 0.0
+  },
+  "command": [
+    "out/cuda/Release/aicraft_qwen_fp16_batch_benchmark.exe",
+    "D:/aicraft/models/Qwen2.5-0.5B-Instruct",
+    "4",
+    "10"
+  ],
+  "executable": {
+    "path": "D:\\aicraft\\FlashInferRT\\out\\cuda\\Release\\aicraft_qwen_fp16_batch_benchmark.exe",
+    "size_bytes": 610304,
+    "sha256": "e3521eb4c502feeef044dd8f649038aae6300d459a9f07d4719d0d2807c77d64"
+  },
+  "gpus": [
+    {
+      "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "driver_version": "555.97",
+      "memory_mib": 8188.0
+    }
+  ],
+  "platform": "Windows-11-10.0.26200-SP0",
+  "timestamp": 1786895937.6009998
+}

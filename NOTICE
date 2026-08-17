@@ -1,0 +1,6 @@
+AICraft
+Copyright 2026 AICraft contributors
+
+Runtime and CUDA backend code in this repository are distributed under Apache-2.0.
+Third-party dependencies retain their own licenses. Before commercial redistribution,
+generate a complete dependency attribution report for the deployed image.

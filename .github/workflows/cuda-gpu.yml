@@ -1,0 +1,37 @@
+name: cuda-gpu
+on:
+  workflow_dispatch:
+jobs:
+  gpu:
+    runs-on: [self-hosted, windows, gpu]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure CUDA build
+        shell: powershell
+        run: cmake -S . -B build-cuda -A x64 -DAICRAFT_ENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=89
+      - name: Build
+        shell: powershell
+        run: cmake --build build-cuda --config Release --parallel 4
+      - name: Correctness
+        shell: powershell
+        run: |
+          .\build-cuda\Release\aicraft_cuda_rmsnorm_test.exe
+          .\build-cuda\Release\aicraft_cuda_gemm_test.exe
+          .\build-cuda\Release\aicraft_cuda_softmax_test.exe
+          .\build-cuda\Release\aicraft_cuda_attention_test.exe
+          .\build-cuda\Release\aicraft_cuda_kv_cache_test.exe
+          .\build-cuda\Release\aicraft_cuda_kv_read_test.exe
+      - name: Benchmark report
+        shell: powershell
+        run: python tools/cuda_perf_report.py --exe .\build-cuda\Release\aicraft_cuda_benchmark.exe --out current.json --runs 5
+      - name: Performance gate
+        shell: powershell
+        run: python tools/perf_gate.py --current current.json --baseline baseline.json
+      - name: Qwen batch benchmark report
+        if: ${{ vars.AICRAFT_TEST_MODEL != '' }}
+        shell: powershell
+        run: python tools/cuda_perf_report.py --exe .\build-cuda\Release\aicraft_qwen_fp16_batch_benchmark.exe --arg "${{ vars.AICRAFT_TEST_MODEL }}" --arg 4 --arg 10 --runs 3 --out qwen-batch-current.json
+      - name: Qwen batch performance gate
+        if: ${{ vars.AICRAFT_TEST_MODEL != '' }}
+        shell: powershell
+        run: python tools/perf_gate.py --current qwen-batch-current.json --baseline benchmarks/baselines/qwen-fp16-batch4-rtx4060.json
